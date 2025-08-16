@@ -1,0 +1,27 @@
+@model PlantasPeru.Models.Planta
+@{
+    ViewData["Title"] = "Detalles de Planta";
+}
+
+<h1>@Model.NombreComun</h1>
+
+<img src="@Model.Imagen" class="img-fluid mb-3" alt="@Model.NombreComun" />
+
+<ul class="list-group">
+    <li class="list-group-item"><strong>Nombre científico:</strong> @Model.NombreCientifico</li>
+    <li class="list-group-item"><strong>Origen:</strong> @Model.Origen</li>
+    @if (!string.IsNullOrEmpty(Model.Especie))
+    {
+        <li class="list-group-item"><strong>Especie:</strong> @Model.Especie</li>
+    }
+    @if (Model.AlturaMaximaCm.HasValue)
+    {
+        <li class="list-group-item"><strong>Altura máxima:</strong> @Model.AlturaMaximaCm cm</li>
+    }
+    @if (!string.IsNullOrEmpty(Model.Notas))
+    {
+        <li class="list-group-item"><strong>Notas:</strong> @Model.Notas</li>
+    }
+</ul>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Volver</a>

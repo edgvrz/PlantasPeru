@@ -1,0 +1,40 @@
+@model IEnumerable<PlantasPeru.Models.Planta>
+@{
+    ViewData["Title"] = "Lista de Plantas";
+}
+
+<h1 class="mb-4">Lista de Plantas</h1>
+
+<div class="row">
+    @foreach (var planta in Model)
+    {
+        <div class="col-md-4 col-sm-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                @if (!string.IsNullOrEmpty(planta.Imagen))
+                {
+                    <img src="@planta.Imagen" class="card-img-top img-fluid" alt="@planta.NombreComun" />
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@planta.NombreComun</h5>
+                    <p class="card-text"><strong>Nombre científico:</strong> @planta.NombreCientifico</p>
+                    <p class="card-text"><strong>Origen:</strong> @planta.Origen</p>
+                    @if (!string.IsNullOrEmpty(planta.Especie))
+                    {
+                        <p class="card-text"><strong>Especie:</strong> @planta.Especie</p>
+                    }
+                    @if (planta.AlturaMaximaCm.HasValue)
+                    {
+                        <p class="card-text"><strong>Altura máxima:</strong> @planta.AlturaMaximaCm cm</p>
+                    }
+                    @if (!string.IsNullOrEmpty(planta.Notas))
+                    {
+                        <p class="card-text">@planta.Notas</p>
+                    }
+                </div>
+                <div class="card-footer text-center">
+                    <a asp-action="Details" asp-route-id="@planta.Id" class="btn btn-primary btn-sm">Ver detalles</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
